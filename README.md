@@ -1,3 +1,22 @@
+# Boot from USB in NVIDIA Jetson Nano
+Here is the required GitHub : https://github.com/JetsonHacksNano/bootFromUSB
+
+Briefly:
+- Create an SD card with the OS you want,
+- Copy on the home directory the repository bootFromUSB
+- Put the card and init the NVIDIA Jetson
+- Connect the USB
+- Execute the copy Bash file:
+```bash
+  ./copyRootToUsb.sh -p /dev/sda1
+```
+- Change the file `/boot/extlinux/extlinux.conf` . Change the `LABEL` command by editing the root value of the `APPEND` line. Put the root value given by the script `partUUID.sh`
+- Shutdown, remove the SD card, and boot with the USB drive only.
+
+NOTE: The procedure is USB dependent since the UUID indicated is used. If the system is cloned into another USB, then the new UUID of the extlinux.conf file must be changed.
+
+
+# YOLO Explanation !!
 <div align="center">
 <p>
    <a align="left" href="https://ultralytics.com/yolov5" target="_blank">
